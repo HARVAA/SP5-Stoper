@@ -74,3 +74,66 @@ function App() {
     localStorage.removeItem('stopwatch');
     console.log('Pamięć wyczyszczona');
   };
+
+  return (
+    <div className="container mt-4">
+      <h2>Stoper</h2>
+      <h1 className="display-4">{seconds} s</h1>
+
+      <div className="btn-group" role="group">
+        <button
+          type="button"
+          className="btn btn-success"
+          onClick={handleStart}
+          disabled={isRunning}
+        >
+          Start
+        </button>
+        <button
+          type="button"
+          className="btn btn-danger"
+          onClick={handleStop}
+          disabled={!isRunning}
+        >
+          Stop
+        </button>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={handleReset}
+        >
+          Reset
+        </button>
+        <button
+          type="button"
+          className="btn btn-info"
+          onClick={handleLap}
+          disabled={!isRunning}
+        >
+          Okrążenie
+        </button>
+      </div>
+
+      <div className="mt-3">
+        <button
+          type="button"
+          className="btn btn-outline-danger"
+          onClick={handleClearMemory}
+        >
+          Wyczyść pamięć
+        </button>
+      </div>
+
+      {laps.length > 0 && (
+        <ol className="list-group list-group-numbered mt-3" style={{ maxWidth: '300px' }}>
+          {laps.map((lapTime, index) => (
+            <li key={index} className="list-group-item">
+              {lapTime} s
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+
+export default App;
