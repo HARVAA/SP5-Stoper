@@ -42,3 +42,35 @@ function App() {
     };
     localStorage.setItem('stopwatch', JSON.stringify(stateToSave));
   };
+
+  const handleStart = () => {
+    setIsRunning(true);
+  };
+
+  const handleStop = () => {
+    setIsRunning(false);
+    saveStateToStorage(seconds, laps);
+  };
+
+  const handleLap = () => {
+    const updatedLaps = [...laps, seconds];
+    setLaps(updatedLaps);
+    console.log(updatedLaps);
+    saveStateToStorage(seconds, updatedLaps);
+  };
+
+  const handleReset = () => {
+    setIsRunning(false);
+    setSeconds(0);
+    setLaps([]);
+    console.log([]);
+    saveStateToStorage(0, []);
+  };
+
+  const handleClearMemory = () => {
+    setIsRunning(false);
+    setSeconds(0);
+    setLaps([]);
+    localStorage.removeItem('stopwatch');
+    console.log('Pamięć wyczyszczona');
+  };
