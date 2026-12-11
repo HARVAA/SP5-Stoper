@@ -24,3 +24,21 @@ function App() {
   const [seconds, setSeconds] = useState(initialDataRef.current.seconds);
   const [isRunning, setIsRunning] = useState(false);
   const [laps, setLaps] = useState(initialDataRef.current.laps);
+
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const intervalId = setInterval(() => {
+      setSeconds((prevSeconds) => prevSeconds + 1);
+    }, 1000);
+
+    return () => clearInterval(intervalId);
+  }, [isRunning]);
+
+  const saveStateToStorage = (currentSeconds, currentLaps) => {
+    const stateToSave = {
+      seconds: currentSeconds,
+      laps: currentLaps,
+    };
+    localStorage.setItem('stopwatch', JSON.stringify(stateToSave));
+  };
